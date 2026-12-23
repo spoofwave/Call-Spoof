@@ -1,47 +1,19 @@
-# Caller ID Spoofer
+# SpoofWave call account client
 
-`spoofcall.py` is a Python script that allows you to update the caller ID for your SpoofWave account using the SpoofWave API. This script takes your username and a new caller ID as command-line arguments to make the API request.
+A short Python client for managing **your own** SIP account. Without update flags it only retrieves account information; it does not place calls.
 
-## Overview
+## Setup
 
-With the `spoofcall.py` script, you can easily change the caller ID used in your SpoofWave account. This is useful for updating the caller ID for outgoing calls. The script uses the [SpoofWave API](https://spoofwave.com/docs) to perform this operation.
+Requires Python 3 and `requests` (`python -m pip install requests`). Set the environment variable `SPOOFWAVE_API_KEY` to a SIP portal API key. Use `call:read` for account retrieval; updates also require `call:write`. Never commit keys.
 
-## Requirements
-
-To use this script, you will need:
-
-- **Python 3.x**: The script is compatible with Python 3.
-- **`requests` Library**: A Python library for making HTTP requests.
-
-## Installation
-
-Follow these steps to set up and use the `spoofcall.py` script:
-
-1. **Download or Clone the Repository**
-
-   Clone the repository or download the `spoofcall.py` script.
-
-2. **Install the Required Library**
-
-   Install the `requests` library, if you don't have it already:
-
-   ```bash
-   pip install requests
-   ```
-## Usage
-To run the script, use the following command format:
-
-```bash
-python3 spoofcall.py YOUR_USERNAME CALLER_ID
+```sh
+python spoofcall.py
+python spoofcall.py --sip-account-id 123 --callerid 12025550123
+python spoofcall.py --plan-id 1
 ```
 
-If you do not have a SpoofWave account, you can [sign up here](https://spoofwave.com/signup) to create a new account and obtain your credentials.
+The example account ID is a placeholder: choose an owned account returned by the first command. Caller ID changes require an explicit account selection in this client. Only use caller IDs and test destinations you are authorized to use. Plan changes affect billing.
 
-## Example Usage
+The old username-only example was incomplete. This client uses bearer authentication, JSON and a timeout, without automatic retries. Keep account output private.
 
-Here is a full example of running the script:
-
-```bash
-$ python3 spoofcall.py your_username +351123456789
-Caller ID updated successfully.
-Balance: 50.0000
+[Current API documentation](https://docs.spoofwave.com/api-reference/spoof/manage-call-spoofing-account) · [Portal](https://sip.spoofwave.com) · [Support](mailto:x@spoofwave.com)
